@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="在山野小厨取食材、合成佳肴，为四间主题厨房的客人上菜。">
+  <title>山野小厨</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-theme="garden">
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span class="sprout"></span></span>
+        <span>山野小厨</span>
+      </div>
+      <div class="utilities">
+        <button class="tool-button" id="open-recipes" type="button" aria-haspopup="dialog">食谱</button>
+        <button class="tool-button" id="reset" type="button">重开本关</button>
+      </div>
+    </header>
+
+    <main>
+      <header class="scene">
+        <img class="scene-art" id="scene-art" src="assets/garden-kitchen.webp" alt="" draggable="false" fetchpriority="high">
+        <div class="scene-copy">
+          <p class="level-badge" id="level-badge">第 1 关</p>
+          <h1 id="level-name">田园蔬菜</h1>
+          <div class="scene-progress">
+            <div class="progress-line">
+              <span id="progress-label">合成进度</span>
+              <span><strong id="merges">0</strong><span class="count-divider">/</span><span id="target-merges">100</span></span>
+            </div>
+            <progress id="progress" value="0" max="100" aria-labelledby="progress-label"></progress>
+          </div>
+          <button class="next-level" id="next-level" type="button" hidden></button>
+        </div>
+      </header>
+
+      <div class="play-area" id="play-area">
+        <section class="order-card panel" id="order-card" aria-labelledby="order-label">
+          <div class="section-header">
+            <h2 id="order-label">顾客订单</h2>
+            <span class="order-status" id="order-status">备菜中</span>
+          </div>
+          <div class="customer">
+            <span class="portrait-frame" aria-hidden="true"><span class="guest-portrait" id="customer-avatar"></span></span>
+            <div class="customer-info">
+              <strong class="customer-name" id="customer-name"></strong>
+              <span class="customer-role" id="customer-role"></span>
+            </div>
+            <span class="order-number" id="order-number"></span>
+          </div>
+          <ul class="dishes" id="order-dishes"></ul>
+          <button class="serve-button" id="serve" type="button" disabled>交付订单</button>
+          <p class="served-count" id="served-count">本关已交付 0 单</p>
+        </section>
+
+        <section class="board-card panel" aria-labelledby="board-label">
+          <div class="section-header board-header" id="board-header">
+            <h2 id="board-label"><span class="board-icon" aria-hidden="true"></span>合成台</h2>
+            <span class="slot-count" id="slot-count"></span>
+          </div>
+          <div class="board" id="board" role="group" aria-labelledby="board-label" aria-describedby="board-tip">
+            <button class="cell source-cell" id="supply" type="button" aria-label="青藤菜篮，点击随机取食材">
+              <span class="source-picture" id="supply-art" aria-hidden="true"></span>
+              <span class="source-name" id="supply-name">青藤菜篮</span>
+              <span class="source-plus" aria-hidden="true">+</span>
+            </button>
+          </div>
+          <div class="board-footer" id="board-footer">
+            <p id="board-tip">点青藤菜篮取食材，拖动或依次点击两份相同食材合成。</p>
+            <button class="discard" id="discard" type="button" hidden disabled>移出选中食材</button>
+          </div>
+          <div class="finish" id="finish" hidden>
+            <div class="finish-picture" id="finish-picture" aria-hidden="true"></div>
+            <h3 id="finish-heading" tabindex="-1">四关通关</h3>
+            <p id="finish-total"></p>
+            <button class="serve-button play-again" id="play-again" type="button">从第一关重玩</button>
+          </div>
+        </section>
+
+        <section class="route-card panel" aria-labelledby="route-label">
+          <div class="section-header">
+            <h2 id="route-label">关卡进度</h2>
+            <span id="route-count"></span>
+          </div>
+          <ol class="route" id="route"></ol>
+        </section>
+      </div>
+    </main>
+    <p class="visually-hidden" id="announcement" role="status" aria-atomic="true"></p>
+  </div>
+
+  <dialog class="recipe-dialog" id="recipes" aria-labelledby="recipe-heading">
+    <div class="dialog-inner">
+      <div class="section-header">
+        <h2 id="recipe-heading">本关食谱</h2>
+        <form method="dialog">
+          <button class="tool-button" type="submit" autofocus>关闭</button>
+        </form>
+      </div>
+      <p class="recipe-tip">每个箭头都需要两个相同的食材。</p>
+      <div class="recipe-list" id="recipe-list"></div>
+    </div>
+  </dialog>
+
+  <dialog class="showcase-dialog" id="showcase" aria-labelledby="showcase-heading">
+    <div class="showcase-inner">
+      <header class="showcase-head">
+        <p class="showcase-order" id="showcase-order"></p>
+        <h2 id="showcase-heading" tabindex="-1" autofocus>佳肴上桌</h2>
+      </header>
+      <ul class="showcase-dishes" id="showcase-dishes"></ul>
+      <div class="tasting-note">
+        <span class="portrait-frame" aria-hidden="true"><span class="guest-portrait" id="showcase-portrait"></span></span>
+        <div><strong id="showcase-guest"></strong><p id="showcase-review"></p></div>
+      </div>
+      <p id="showcase-note" hidden>本关目标已达成</p>
+      <span class="showcase-timer" aria-hidden="true"></span>
+    </div>
+  </dialog>
+</body>
+</html>
