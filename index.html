@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141612">
+  <meta name="description" content="雾港回声，一款在手机浏览器里玩的原创点触解谜游戏。">
+  <title>雾港回声 · Echoes of the Fog</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="story.js"></script>
+  <script defer src="expansion-data.js"></script>
+  <script defer src="expansion-ui.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-content">
+      <div class="brand">
+        <span class="brand-mark" data-icon="lighthouse" aria-hidden="true"></span>
+        <div><span class="brand-name">雾港回声</span><span class="brand-en" lang="en">ECHOES OF THE FOG</span></div>
+      </div>
+      <div class="masthead-tools" aria-label="游戏工具">
+        <button class="tool-button" id="sound-toggle" data-action="sound" aria-label="关闭声音" aria-pressed="true"></button>
+        <button class="tool-button" data-action="panel" data-value="journal" aria-label="调查手记"><span data-icon="book" aria-hidden="true"></span><span class="tool-label">手记</span></button>
+        <button class="tool-button tool-icon" data-action="panel" data-value="settings" aria-label="设置" title="设置"><span data-icon="settings" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-shell">
+    <div class="chapter-bar">
+      <div>
+        <p class="chapter"><span class="diamond" aria-hidden="true"></span> <span id="chapter-number">第一章</span> <span class="chapter-slash">/</span> <span id="chapter-name">暴风夜</span></p>
+        <h1 id="room-title">值夜室</h1>
+      </div>
+      <p class="setting"><span data-icon="compass" aria-hidden="true"></span> 北汐观测站 <span class="setting-dot">·</span> 1894</p>
+    </div>
+
+    <div class="game-layout">
+      <section class="play-column" aria-label="探索现场">
+        <div class="scene" id="scene">
+          <div class="scene-art" id="scene-art"></div>
+          <div class="scene-toolbar">
+            <div class="scene-badge"><span aria-hidden="true"></span><span id="scene-status">正在探索</span></div>
+            <button class="scene-control" id="marker-toggle" data-action="markers" aria-label="显示可调查位置" aria-pressed="true" title="显示可调查位置"><span data-icon="eye" aria-hidden="true"></span></button>
+          </div>
+          <div class="scene-toast" id="scene-toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="scene-nav" aria-label="切换房间">
+          <button id="previous-room" class="nav-arrow" data-action="move" data-value="-1" aria-label="上一个房间"><span data-icon="left" aria-hidden="true"></span></button>
+          <div id="scene-navigation" class="scene-navigation"></div>
+          <button id="next-room" class="nav-arrow" data-action="move" data-value="1" aria-label="下一个房间"><span data-icon="right" aria-hidden="true"></span></button>
+        </nav>
+
+        <section class="inventory" aria-labelledby="inventory-heading">
+          <div class="inventory-header">
+            <h2 id="inventory-heading"><span data-icon="bag" aria-hidden="true"></span> 随身物品</h2>
+            <div id="inventory-controls"></div>
+          </div>
+          <div class="inventory-belt" id="inventory-belt" aria-label="物品栏"></div>
+          <p class="inventory-note" id="inventory-note">轻触亮点调查物件。选中道具后，可对场景或其他道具使用。</p>
+        </section>
+      </section>
+
+      <aside class="journal" aria-labelledby="journal-heading">
+        <div class="journal-heading">
+          <h2 id="journal-heading"><span data-icon="book" aria-hidden="true"></span> 调查手记</h2>
+          <span class="progress-count" id="progress-count"></span>
+        </div>
+        <div class="progress-track" id="progress-track" role="progressbar" aria-label="调查进度" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0"><span></span></div>
+        <section class="journal-objective">
+          <p class="small-label">当前目标</p>
+          <h3 id="objective-title">恢复灯塔信号</h3>
+          <p id="objective-copy">风暴切断了北汐观测站的联络。找到值夜员留下的线索，在渡船触礁前重新点亮航标。</p>
+        </section>
+        <section class="journal-map">
+          <h3 class="small-label">观测站地图</h3>
+          <div id="room-map"></div>
+        </section>
+        <button class="hint-button" data-action="panel" data-value="hints"><span data-icon="hint" aria-hidden="true"></span> 需要一点提示 <span class="hint-arrow" data-icon="right" aria-hidden="true"></span></button>
+      </aside>
+      <section class="mobile-case" aria-label="当前调查">
+        <div><p class="small-label">当前目标</p><p id="mobile-objective">恢复灯塔信号</p></div>
+        <button class="hint-button" data-action="panel" data-value="hints"><span data-icon="hint" aria-hidden="true"></span> 线索提示</button>
+      </section>
+    </div>
+
+    <footer class="game-footer"><span><i aria-hidden="true"></i> <span id="save-status">本地自动存档</span></span><span>北汐观测站档案 <b aria-hidden="true">◆</b></span></footer>
+  </main>
+
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <div>
+        <div class="dialog-tag" id="dialog-tag"></div>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button class="tool-button tool-icon" data-action="close" aria-label="关闭"><span data-icon="close" aria-hidden="true"></span></button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
